@@ -436,11 +436,7 @@ class StaticFileHandler implements HttpHandler {
                 <button type="submit" class="submit-btn">Process Transaction</button>
             </form>
             
-            <div class="sample-data">
-                <h3>Sample Test Data:</h3>
-                <p><strong>Card 1:</strong> 1234567890123456, PIN: 1234</p>
-                <p><strong>Card 2:</strong> 2345678901234567, PIN: 5678</p>
-            </div>
+            
         </div>
     </div>
 
@@ -516,157 +512,114 @@ class StaticFileHandler implements HttpHandler {
         """;
     }
     
-    private String getCSSContent() {
-        return """
+private String getCSSContent() {
+    return """
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    font-family: 'Arial', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  font-family: 'Segoe UI', 'Roboto', sans-serif;
+  background: linear-gradient(135deg, #0d0d0d, #1a001a);
+  color: #eee;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .atm-container {
-    background: #2c3e50;
-    padding: 20px;
-    border-radius: 15px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-    border: 3px solid #34495e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 }
 
 .atm-screen {
-    background: #ecf0f1;
-    padding: 30px;
-    border-radius: 10px;
-    width: 400px;
-    min-height: 500px;
-    box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.2);
+  background: #1a1a1a;
+  border: 2px solid #6a0dad;
+  border-radius: 15px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 0 25px rgba(106, 13, 173, 0.6);
 }
 
-h1 {
-    text-align: center;
-    color: #2c3e50;
-    margin-bottom: 20px;
-    font-size: 24px;
-    border-bottom: 2px solid #3498db;
-    padding-bottom: 10px;
+.atm-screen h1 {
+  text-align: center;
+  color: #c77dff;
+  margin-bottom: 1.5rem;
 }
 
 .input-group {
-    margin-bottom: 20px;
+  margin-bottom: 1rem;
 }
 
 label {
-    display: block;
-    margin-bottom: 5px;
-    color: #2c3e50;
-    font-weight: bold;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #d9b3ff;
 }
 
 input, select {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid #bdc3c7;
-    border-radius: 5px;
-    font-size: 16px;
-    transition: border-color 0.3s ease;
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #6a0dad;
+  background: #0d0d0d;
+  color: #eee;
+  font-size: 1rem;
 }
 
 input:focus, select:focus {
-    outline: none;
-    border-color: #3498db;
-    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+  outline: none;
+  border-color: #c77dff;
+  box-shadow: 0 0 10px #6a0dad;
 }
 
 .submit-btn {
-    width: 100%;
-    padding: 15px;
-    background: linear-gradient(135deg, #3498db, #2980b9);
-    color: white;
-    border: none;
-    border-radius: 5px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: transform 0.2s ease;
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #6a0dad, #c77dff);
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 .submit-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
-}
-
-.submit-btn:active {
-    transform: translateY(0);
+  background: linear-gradient(135deg, #c77dff, #6a0dad);
+  transform: scale(1.03);
 }
 
 .message {
-    padding: 10px;
-    border-radius: 5px;
-    margin-bottom: 20px;
-    text-align: center;
-    font-weight: bold;
-    min-height: 20px;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  text-align: center;
 }
 
-.message.success {
-    background-color: #d5f4e6;
-    color: #27ae60;
-    border: 1px solid #27ae60;
-}
-
-.message.error {
-    background-color: #f8d7da;
-    color: #e74c3c;
-    border: 1px solid #e74c3c;
-}
-
-.message.info {
-    background-color: #d1ecf1;
-    color: #17a2b8;
-    border: 1px solid #17a2b8;
-}
+.message.info { background: #222; color: #c77dff; }
+.message.success { background: #0a0; color: #fff; }
+.message.error { background: #a00; color: #fff; }
 
 .sample-data {
-    margin-top: 30px;
-    padding: 15px;
-    background: #f8f9fa;
-    border-radius: 5px;
-    border-left: 4px solid #f39c12;
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-top: 1px solid #6a0dad;
+  font-size: 0.9rem;
+  color: #bbb;
+}
+    """;
 }
 
-.sample-data h3 {
-    color: #e67e22;
-    margin-bottom: 10px;
-    font-size: 16px;
-}
-
-.sample-data p {
-    color: #7f8c8d;
-    font-size: 12px;
-    margin-bottom: 5px;
-}
-
-@media (max-width: 480px) {
-    .atm-container {
-        margin: 10px;
-        padding: 15px;
-    }
-    
-    .atm-screen {
-        width: 100%;
-        padding: 20px;
-    }
-}
-        """;
-    }
 }
 
 // Main Application Class
@@ -726,7 +679,7 @@ public class ATMApplication {
     }
     
     public static void startServer() throws IOException {
-        server = HttpServer.create(new InetSocketAddress(8080), 0);
+        server = HttpServer.create(new InetSocketAddress(8081), 0);
         
         // Add handlers
         server.createContext("/api/transaction", new ATMHandler());
@@ -737,8 +690,8 @@ public class ATMApplication {
         server.start();
         
         System.out.println("ATM Server started successfully!");
-        System.out.println("Access the application at: http://localhost:8080");
-        System.out.println("API endpoint: http://localhost:8080/api/transaction");
+        System.out.println("Access the application at: http://localhost:8081");
+        System.out.println("API endpoint: http://localhost:8081/api/transaction");
         System.out.println("\nPress Ctrl+C to stop the server");
         
         // Add shutdown hook
